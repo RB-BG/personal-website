@@ -27,8 +27,8 @@ const CHANNELS: ReadonlyArray<{
   },
   {
     label: "GitHub",
-    value: "RubenBaggen",
-    href: "https://github.com/RubenBaggen",
+    value: "RB-BG",
+    href: "https://github.com/RB-BG",
     icon: <GithubIcon />,
     external: true,
   },
