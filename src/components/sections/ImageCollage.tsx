@@ -64,17 +64,25 @@ function ImageCollageGrid({ project, onClose }: GridProps) {
 
   const gradients = getGradients(project.gradient)
 
-  // Merge real gallery images into placeholder slots (real images fill from index 0).
-  const photos: GalleryPhoto[] = PLACEHOLDER_RATIOS.map((ratio, i) => {
-    const real = project.galleryImages?.[i]
-    const r = real?.ratio ?? ratio
-    const width = Math.round(r * 1200)
-    const height = 1200
-    const caption = real?.caption ?? PLACEHOLDER_CAPTIONS[i] ?? ""
-    return real
-      ? { src: real.src, width, height, caption }
-      : { src: "", width, height, caption, gradient: gradients[i], num: i + 1 }
-  })
+  // Projects with real images show exactly those, however few. Only projects
+  // without any images fall back to the gradient placeholder tiles.
+  const real = project.galleryImages ?? []
+  const photos: GalleryPhoto[] =
+    real.length > 0
+      ? real.map((img) => ({
+          src: img.src,
+          width: Math.round(img.ratio * 1200),
+          height: 1200,
+          caption: img.caption,
+        }))
+      : PLACEHOLDER_RATIOS.map((ratio, i) => ({
+          src: "",
+          width: Math.round(ratio * 1200),
+          height: 1200,
+          caption: PLACEHOLDER_CAPTIONS[i] ?? "",
+          gradient: gradients[i],
+          num: i + 1,
+        }))
 
   const slides: GallerySlide[] = photos.map((p) => ({
     src: p.src,
