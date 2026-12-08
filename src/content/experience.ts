@@ -16,7 +16,7 @@ export const experience: ReadonlyArray<ExperienceEntry> = [
     logo: LOGOS.utrecht,
     role: "MSc Human-Computer Interaction",
     description:
-      "Research into usability, accessibility and interaction design. Thesis on an AI tutor for personalised learning in games, researched at &Ranj.",
+      "Research into usability, accessibility and interaction design. Thesis on automatic feedback generation in serious games with generative AI, researched at &Ranj (graded 8.5).",
   },
   {
     period: "2018 → 2022",
