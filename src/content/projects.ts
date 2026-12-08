@@ -160,6 +160,12 @@ export const projects: ReadonlyArray<Project> = [
     gradient: { from: "#78350f", via: "#d97706", to: "#fde68a" },
     blobColor: "#d97706",
     imgLeft: true,
+    screenshot: "/images/RanjPoster.jpg",
+    galleryImages: [
+      { src: "/images/RanjPoster.jpg", ratio: 2600 / 1839, caption: "Thesis poster: designing an automatic feedback system with generative AI" },
+      { src: "/images/RanjDesignScience.png", ratio: 1968 / 1285, caption: "Design science approach: discover, define, develop, deliver" },
+      { src: "/images/RanjSystem.png", ratio: 1496 / 1010, caption: "Conceptual model of the feedback system: game data, learning goals and a pre-trained transformer" },
+    ],
     caseStudy: {
       intro:
         "&Ranj is a Dutch serious game studio. For my MSc thesis in Human-Computer Interaction I did my research there: can generative AI give players of a serious game feedback that is personal and useful, without a human writing a response for every possible choice?",
